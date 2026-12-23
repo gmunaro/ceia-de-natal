@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Nossa ceia de Natal">
+<meta property="og:description" content="Quem leva o quê, quanto vai no prato de cada um e o que ainda falta.">
+<meta property="og:image" content="https://gmunaro.github.io/ceia-de-natal/capa.png">
+<meta property="og:url" content="https://gmunaro.github.io/ceia-de-natal/">
+<style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Nossa ceia de Natal</title>
+<meta name="claude:search" content="Lista de comidas da ceia de Natal em família, com a conta por pessoa. Mostra quem leva o quê, quanto cada um come, se a carne chega para a ceia e o almoço do dia 25, e o que ainda falta comprar. Dá para somar convidados e mudar o peso do pernil. Calculadora de festa, cardápio, lista de compras.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura no celular. Resposta primeiro (o que falta), depois a mesa, a carne, o prato e quem leva. */
+:root{
+  --bg:#eef3f8; --surface:#ffffff; --fg:#12243d; --soft:#51637b; --line:#cbd7e4;
+  --blue:#1d4f9e; --on-blue:#ffffff; --ok:#1f7146; --warn:#9a5200;
+  --m1:#d99a2b; --m2:#8c3b2a; --m3:#d9667a; --m4:#7a5ba8; --need1:#1d4f9e; --need2:#8fb0dc;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a2a; --surface:#18263a; --fg:#e8eff8; --soft:#a3b4c9; --line:#2f425b;
+  --blue:#8db8f5; --on-blue:#0f1a2a; --ok:#76cf9d; --warn:#f0b368;
+  --m1:#e5b04e; --m2:#c96d58; --m3:#ea8c9c; --m4:#a78bd4; --need1:#8db8f5; --need2:#47699a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a2a; --surface:#18263a; --fg:#e8eff8; --soft:#a3b4c9; --line:#2f425b;
+  --blue:#8db8f5; --on-blue:#0f1a2a; --ok:#76cf9d; --warn:#f0b368;
+  --m1:#e5b04e; --m2:#c96d58; --m3:#ea8c9c; --m4:#a78bd4; --need1:#8db8f5; --need2:#47699a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body)}
+.wrap{max-width:720px;margin-inline:auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+.wrap>*{min-width:0}
+h1,h2,p,ul{margin:0}
+h1{font:800 clamp(2rem,9vw,3rem)/1.02 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h2{font:600 1.45rem/1.15 var(--display);text-wrap:balance}
+header,section{display:grid;gap:14px}
+section>*,header>*{min-width:0}
+.soft{color:var(--soft)} .small{font-size:.9rem}
+b,strong{font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.buy{background:var(--surface);border:2px solid var(--blue);border-radius:14px;padding:18px 16px}
+.buy ul{list-style:none;padding:0;display:grid}
+.buy li+li{border-top:1px solid var(--line)}
+.buy label{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;padding:12px 0;cursor:pointer}
+.buy input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.buy input:checked~span{text-decoration:line-through;color:var(--soft)}
+.buy .why{display:block;color:var(--soft);font-size:.88rem}
+.buy .qt{font-weight:700;text-align:right;white-space:nowrap}
+button{font:700 1rem/1 var(--body);border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--blue);min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
+button.main{background:var(--blue);color:var(--on-blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.mesa{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+.fila{display:flex;gap:4px;min-width:0}
+.fila .lug{flex:1 1 0;min-width:0}
+.mid{display:grid;gap:6px;min-width:0}
+.tampo{background:var(--blue);color:var(--on-blue);border-radius:6px;min-height:84px;display:grid;place-content:center;text-align:center;font-weight:700;padding:8px}
+.tampo span{font-weight:400;font-size:.85rem}
+.lug{font-size:clamp(.62rem,2.7vw,.82rem);line-height:1.15;font-weight:500;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 0}
+.lug small{display:block;color:var(--soft);font-size:.68rem;font-weight:400}
+.ponta{width:clamp(48px,13vw,72px)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.step{display:flex;align-items:center;gap:10px}
+.step output{min-width:2ch;text-align:center;font-weight:700;font-size:1.15rem}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px;margin:0}
+.verd{font-size:1.1rem;font-weight:700;color:var(--ok)} .verd.falta{color:var(--warn)}
+.barra{display:grid;gap:4px}
+.trilho{display:flex;gap:2px;height:34px}
+.trilho i{display:block;border-radius:3px;min-width:0}
+.rot{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:.85rem;padding:6px 10px 6px 0;border-bottom:2px solid var(--line)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th.r,td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums} th:last-child,td:last-child{padding-right:0}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.casas{display:grid;gap:18px}
+.casas div{display:grid;gap:2px}
+.casas h3{margin:0;font:700 1.05rem/1.3 var(--body)}
+.pend{padding-left:1.2em;display:grid;gap:8px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Nossa ceia de Natal</h1>
+  <p>Dia 24 à noite, na casa de Celso, com almoço no dia 25. <strong class="num" id="resumo"></strong></p>
+</header>
+
+<section class="buy" aria-labelledby="h-falta">
+  <h2 id="h-falta">O que falta, e Gabriel leva</h2>
+  <ul id="compras"></ul>
+  <p class="small soft">Doce não precisa: já são três. Vinho também não: o combinado foi pouca bebida, e as 2 champanhes dão uma taça por adulto.</p>
+  <div><button class="main" id="copiar" type="button">Copiar lista para o WhatsApp</button></div>
+  <p class="small" id="aviso" role="status" hidden></p>
+</section>
+
+<section aria-labelledby="h-mesa">
+  <h2 id="h-mesa">Quem vem</h2>
+  <div class="mesa" id="mesa"></div>
+  <div class="ctl">
+    <span id="lb-extra">Convidados a mais<br><span class="small soft">Celso ainda não disse se leva alguém</span></span>
+    <div class="step" role="group" aria-labelledby="lb-extra">
+      <button type="button" id="menos" aria-label="Tirar um convidado">−</button><output id="extra">0</output><button type="button" id="mais" aria-label="Somar um convidado">+</button>
+    </div>
+  </div>
+  <p class="small soft">Na conta, Gabriel vale uma porção e meia ("carnívoro mor"), e Silvia e Davi valem meia cada ("meio passarinhos"). No dia 25 sai Marcelo, pai, e entra Marcelo, namorado de Victoria: o total fica igual.</p>
+</section>
+
+<section aria-labelledby="h-carne">
+  <h2 id="h-carne">A carne chega?</h2>
+  <p class="verd" id="verd"></p>
+  <div class="barra"><div class="rot"><span>Carne pronta, sem osso</span><b class="num" id="t-tem"></b></div><div class="trilho" id="b-tem"></div></div>
+  <div class="barra"><div class="rot"><span>Precisamos: ceia + almoço</span><b class="num" id="t-prec"></b></div><div class="trilho" id="b-prec"></div></div>
+  <div class="tab"><table><thead><tr><th>Carne</th><th class="r">Peso</th><th class="r">Pronta</th><th class="r">Parte</th></tr></thead><tbody id="carnes"></tbody></table></div>
+  <label for="pernil"><b>Peso do pernil: <span class="num" id="pk"></span></b><br><span class="small soft">Ninguém sabe o peso ainda; 7 kg é estimativa pela foto. Mesmo sem o pernil, a carne da ceia está garantida.</span></label>
+  <input type="range" id="pernil" min="0" max="12" step="0.5" value="7">
+</section>
+
+<section aria-labelledby="h-prato">
+  <h2 id="h-prato">Quanto vai no prato de cada um</h2>
+  <div class="tab"><table><thead><tr><th>Na ceia</th><th class="r">Por pessoa</th><th class="r">Para todos</th></tr></thead><tbody id="prato"></tbody></table></div>
+  <p class="small soft">Porções médias de festa. Para o almoço do dia 25, repita arroz, farofa e salada.</p>
+</section>
+
+<section aria-labelledby="h-quem">
+  <h2 id="h-quem">Quem leva o quê</h2>
+  <div class="casas">
+    <div><h3>Bibiana, Victoria e Fiona</h3><p>Ave natalina de 3 kg, carne de panela de 2 kg, dois tipos de farofa, arroz feito na hora, salada de batata, focaccia, pasta de gorgonzola e torta de limão.</p></div>
+    <div><h3>Caru e Nelson</h3><p>Tender com osso e frutas (cerca de 3,5 kg), pavê, doce de tâmaras com pistache e castanhas, 2 champanhes, 3 águas com gás, 1 guaraná e 1 coca grandes.</p></div>
+    <div><h3>Celso</h3><p>A casa, a árvore e o pernil.</p></div>
+    <div><h3>Gabriel</h3><p>Queijos, torradas, uvas, salada de folhas, o resto das bebidas e gelo.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pend">
+  <h2 id="h-pend">Falta combinar</h2>
+  <ul class="pend">
+    <li>Horário de chegada. Caru perguntou hoje e ninguém respondeu ainda.</li>
+    <li>Celso: vem mais alguém? Quanto pesa o pernil? Tem espaço no congelador para o gelo?</li>
+    <li>Medida da mesa, para a toalha nova de Caru: 1 m × 2,50 m está certo?</li>
+  </ul>
+  <p class="small soft">Contas: carne pronta rende cerca de 50% na ave, 65% na carne de panela, 75% no tender e 45% no pernil com osso. Água contada como garrafa de 1,5 L e refrigerante como 2 L.</p>
+</section>
+</div>
+
+<script>
+const GENTE=[["Bibiana",1],["Victoria",1],["Fiona",1],["Marcelo",1,"pai"],["Caru",1],["Nelson",1],["Rebeca",1],["Gabriel",1.5],["Silvia",.5],["Davi",.5],["Celso",1],["Amigo",1,"de Zi"]];
+const CARNES=[["Ave natalina",3,.5,"--m1"],["Carne de panela",2,.65,"--m2"],["Tender com osso",3.5,.75,"--m3"],["Pernil com osso",7,.45,"--m4"]];
+const PRATO=[["Carnes",250],["Arroz cozido",150],["Farofa",60],["Salada de batata",130],["Salada de folhas",50],["Focaccia",60],["Queijos",60],["Pasta de gorgonzola",30],["Doces",150]];
+function conta(extra,pernil){
+  const n=GENTE.length+extra, porc=GENTE.reduce((s,g)=>s+g[1],0)+extra;
+  const carnes=CARNES.map((c,i)=>{const kg=i===3?pernil:c[1];return{nome:c[0],kg,pronta:kg*c[2],cor:c[3]}});
+  const tem=carnes.reduce((s,c)=>s+c.pronta,0), ceia=porc*.25;
+  const litros=n*1, ja=3*1.5+2+2, falta=Math.max(0,litros-ja);
+  return{n,porc,carnes,tem,ceia,prec:ceia*2,litros,ja,falta,queijo:Math.ceil(porc*60/100)*100,folhas:Math.ceil(porc*50/100)*100};
+}
+const $=i=>document.getElementById(i), br=(x,d=1)=>x.toLocaleString("pt-BR",{maximumFractionDigits:d});
+const peso=g=>g>=1000?br(g/1000)+" kg":br(Math.round(g/10)*10,0)+" g";
+let extra=0, feito={};
+try{feito=JSON.parse(localStorage.getItem("ceia-feito")||"{}")}catch(e){}
+function compras(c){
+  const aguas=Math.max(2,Math.ceil((c.falta-3)/1.5));
+  return[
+    ["queijo","Queijos variados","Caru pediu para beliscar. 4 tipos, uns 60 g por porção",peso(c.queijo)],
+    ["torrada","Torradas ou pão","Para os queijos e a pasta de gorgonzola","2 pacotes"],
+    ["uva","Uvas","Acompanham os queijos","500 g"],
+    ["folhas","Salada de folhas","Ninguém citou salada verde",peso(c.folhas)],
+    ["agua","Água sem gás 1,5 L","Só tem com gás até agora",aguas+" garrafas"],
+    ["zero","Refrigerante zero 2 L","Há quem beba sem açúcar","1 garrafa"],
+    ["suco","Suco de uva integral 1 L","Para quem não vai de champanhe","1 garrafa"],
+    ["gelo","Gelo 5 kg","Confirmar com Celso se já tem","1 saco"]];
+}
+function lugar(g,cl){const d=document.createElement("div");d.className="lug "+(cl||"");d.textContent=g[0];if(g[2]){const s=document.createElement("small");s.textContent=g[2];d.append(s)}return d}
+function pinta(){
+  const kg=+$("pernil").value,c=conta(extra,kg);
+  $("resumo").textContent=`Somos ${c.n} pessoas e ${br(c.porc)} porções.`;
+  $("extra").textContent=extra;$("menos").disabled=extra===0;
+  const l=[...GENTE,...Array.from({length:extra},(_,i)=>["+"+(i+1),1])],meio=l.slice(1,10).concat(l.slice(11));
+  const f=(a)=>{const d=document.createElement("div");d.className="fila";a.forEach(g=>d.append(lugar(g)));return d};
+  const m=document.createElement("div");m.className="mid";const h=Math.ceil(meio.length/2);
+  const t=document.createElement("div");t.className="tampo";t.innerHTML="Mesa do quintal<span>1 m × 2,50 m</span>";
+  m.append(f(meio.slice(0,h)),t,f(meio.slice(h)));
+  $("mesa").replaceChildren(lugar(l[10],"ponta"),m,lugar(l[0],"ponta"));
+  const sobra=c.tem-c.prec,v=$("verd");
+  v.className="verd"+(sobra<0?" falta":"");
+  v.textContent=sobra>=0?`Chega para a ceia e o almoço, e sobram ${br(sobra)} kg. Não precisa de mais carne.`:c.tem>=c.ceia?`Chega para a ceia. Para o almoço do dia 25 faltam ${br(-sobra)} kg de carne pronta.`:`Faltam ${br(c.ceia-c.tem)} kg de carne pronta já na ceia.`;
+  $("t-tem").textContent=br(c.tem)+" kg";$("t-prec").textContent=`${br(c.ceia)} + ${br(c.ceia)} kg`;
+  const max=Math.max(c.tem,c.prec),seg=(k,cor)=>{const i=document.createElement("i");i.style.width=k/max*100+"%";i.style.background=`var(${cor})`;return i};
+  $("b-tem").replaceChildren(...c.carnes.filter(x=>x.pronta).map(x=>seg(x.pronta,x.cor)));
+  $("b-prec").replaceChildren(seg(c.ceia,"--need1"),seg(c.ceia,"--need2"));
+  $("carnes").innerHTML=c.carnes.map(x=>`<tr><td><span class="key" style="background:var(${x.cor})"></span>${x.nome}</td><td class="r">${br(x.kg)} kg</td><td class="r">${br(x.pronta)} kg</td><td class="r">${br(x.pronta/c.tem*100,0)}%</td></tr>`).join("");
+  $("pk").textContent=br(kg)+" kg";
+  $("prato").innerHTML=PRATO.map(p=>`<tr><td>${p[0]}</td><td class="r">${p[1]} g</td><td class="r">${peso(p[1]*c.porc)}</td></tr>`).join("")+`<tr><td>Bebida sem álcool</td><td class="r">1 L</td><td class="r">${br(c.litros)} L</td></tr>`;
+  $("compras").innerHTML=compras(c).map(i=>`<li><label for="c-${i[0]}"><input type="checkbox" id="c-${i[0]}" ${feito[i[0]]?"checked":""}><span>${i[1]}<span class="why">${i[2]}</span></span><span class="qt num">${i[3]}</span></label></li>`).join("");
+}
+$("mais").onclick=()=>{if(extra<8)extra++;pinta()};$("menos").onclick=()=>{if(extra)extra--;pinta()};$("pernil").oninput=pinta;
+$("compras").addEventListener("change",e=>{feito[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem("ceia-feito",JSON.stringify(feito))}catch(x){}});
+$("copiar").onclick=async()=>{
+  const c=conta(extra,+$("pernil").value),txt="Levo para a ceia:\n"+compras(c).map(i=>`• ${i[1]}: ${i[3]}`).join("\n"),a=$("aviso");a.hidden=false;
+  try{await navigator.clipboard.writeText(txt);a.textContent="Lista copiada."}catch(e){a.style.whiteSpace="pre-line";a.textContent="Selecione e copie:\n"+txt;const r=document.createRange();r.selectNodeContents(a);const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+pinta();
+</script>
+</body>
+</html>
